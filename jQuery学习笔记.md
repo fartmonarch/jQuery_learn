@@ -831,6 +831,8 @@ DOM 替换
 
    
 
+
+
 ### **事件之绑定事件处理器**
 
 #### **1 .on()**
@@ -932,6 +934,8 @@ function aClick() {
 
    鼠标离开事件（注：支持事件冒泡）
 
+
+
 ### **事件之表单事件**
 
 #### 	1**.focus()**
@@ -987,3 +991,418 @@ $('#target').submit(function() {
  alert('表单提交事件');
 });
 ```
+
+
+
+### **事件之键盘事件**
+
+#### 1 .keydown() 
+
+添加键盘按下事件
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="./js/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <input type="text" class="username">
+  <script>
+    $(".username").keydown(function(){
+      console.log("键盘");
+     })
+  </script>
+</body>
+</html>
+
+```
+
+#### 2 .keypress()
+
+添加键盘事件 不分按下和抬起 都触发
+
+#### 3 .keyup()
+
+添加键盘抬起事件 
+
+
+
+
+
+### **事件之浏览器事件**
+
+#### 1 .resize()
+
+添加浏览器窗口发生变化触发事件
+
+可视窗口 不包括调试页面
+
+```
+$(window).resize(function(){
+      console.log("改变浏览器尺寸");
+     })
+   可以配合$(window).width来使用
+```
+
+#### 2 .scroll()
+
+浏览器滚动事件
+
+```
+ $(window).scroll(function(){
+      console.log("滚动");
+     })
+可以配合$(window).scrollTop()和$(window).height()来使用
+```
+
+### 事件之事件对象
+
+- event.type 
+
+  ​	获取事件类型
+
+  ```
+  $("#btn").click("click",function(e){
+    console.log(e.type);
+  })
+  //
+  ```
+
+  
+
+- event.target 
+
+  获取当前元素对象
+
+  ```
+  $("#btn").click("click",function(e){
+    console.log(e.target);
+  })
+  //会打印出id="btn"的元素
+  ```
+
+- event.currentTarget 
+
+  获取当前元素对象
+
+  > **温馨提示**
+  >
+  > target：指向触发事件元素
+  >
+  > currentTarget：指向添加事件的元素
+
+  ```
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./js/jquery-3.6.0.min.js"></script>
+    <style>
+      div{
+        width: 100px;
+        height: 100px;
+        background-color: red;
+       }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <button id="btn">按钮</button>
+    </div>
+    <script>
+      $("#container").click("click",function(e){
+        console.log("container",e.currentTarget);
+        console.log("container",e.target);
+       })
+      $("#btn").click("click",function(e){
+        console.log("btn",e.currentTarget);
+        console.log("btn",e.target);
+       })
+       
+       //target点谁就是打印谁
+       //currentTarget因为冒泡会打印出父元素
+    </script>
+  </body>
+  </html>
+  ```
+
+- event.preventDefault()
+
+  如果调用这个方法，默认事件行为将不再触发。
+
+  ```
+  <a href="https://itbaizhan.com">itbaizhan</a>
+  <script>
+    $("a").click("click",function(e){
+      e.preventDefault();
+     })
+     //这样a就不跳转了
+  </script>
+  ```
+
+-  event.stopPropagation()
+
+  防止事件冒泡到DOM树上，也就是不触发的任何前辈元素上的事件处理函数
+
+   
+
+### jQuery_遍历
+
+​	列表遍历
+
+#### 1 .map() 
+
+通过一个函数匹配当前集合中的每个元素,产生一个包含新的jQuery对象
+
+```/
+ <ul>
+    <li>列表1</li>
+    <li>列表2</li>
+    <li>列表3</li>
+    <li>列表4</li>
+  </ul>
+  
+  <script>
+    $("li").map(function(index,element){
+      console.log(index,element);
+     })
+     //index 是从0开始的下标
+     //element返回是一个js对象就是一个元素可以使用.innerHTML来修改
+  </script>
+```
+
+#### 2 .each()
+
+遍历一个jQuery对象，为每个匹配元素执行一个函数
+
+```
+$("li").each(function(index,element){
+  console.log(index,element);
+})
+
+```
+
+**********************************************************
+**each和map的返回值不同，map返回一个新的数组，each返回原始数组**
+
+**********************************************************
+
+
+
+#### 3 .get()
+
+列表中获得一个JS对象的DOM元素.get() 下标从0开始
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="./js/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <ul>
+    <li>列表1</li>
+    <li>列表2</li>
+    <li>列表3</li>
+    <li>列表4</li>
+  </ul>
+  <script>
+    var li = $("li").get(0);
+    li.innerHTML = "新的列表"
+    //get获取的是JS对象
+  </script>
+</body>
+</html>
+
+```
+
+1.JS对象转换成jQuery对象  $( )
+
+```
+var lis = document.getElementbyId("li");
+
+console.log($(lis));
+```
+
+2.jQuery对象转换成js对象
+
+​	a.获取一个元素使用: get()
+
+​	b.获取每一个元素: each() map()
+
+因为两者的方法不能互相使用所以需要转换
+
+
+
+
+
+### **jQuery树遍历**
+
+- #### .children()
+
+  获得直接子元素，可以传递一个选择器参数
+
+  ```
+  <ul class="first">
+      <li>item 1</li>
+      <li>
+        <ul class="secode">
+          <li>child item 1</li>
+          <li>child item 2</li>
+          <span>child span</span>
+        </ul>
+      </li>
+      <li>item 3</li>
+    </ul>
+    <script>
+      $(".first").children().css("border","1px solid red")
+      $(".first").children("li").css("border","1px solid red")
+  //只选择后代的li标签 span标签不变
+    </script>
+  ```
+
+- #### .find()
+
+  寻找后代元素 孙子 重孙都找到了
+
+  **温馨提示**
+
+  `.find()`和`.children()`方法是相似的，但后者只是再DOM树中向下遍历一个层级（注：就是只查找子元素，而不是后代元素）。
+
+- #### .next()
+
+  取得元素紧邻的后面同辈元素 同一个父级
+
+- #### .parent()
+
+  取得元素的父元素
+
+- #### .siblings()
+
+  获得元素的兄弟元素，可以传递一个选择器参数
+
+  全部同级元素 包括**<script>** 里面传参可以锁定什么元素
+
+
+
+
+
+### **jQuery动画**
+
+#### **(一)**.show()、.hide()、.fadeIn()、.fadeOut()
+
+- .show()
+
+  执行显示动画
+
+  ```
+  <style>
+      div{
+        width: 100px;
+        height: 100px;
+        background-color: red;
+        display: none;
+       }
+    </style>
+    
+    、、、
+    <body>
+    <button>动画</button>
+    <div></div>
+    <script>
+      $("button").click(function(){
+        $("div").show(1000)
+      })
+      //show(time) time:动画执行的时长ms 
+      //这里显示就是从无到有
+    </script>
+  </body>
+  ```
+
+  
+
+- .hide()
+
+  执行隐藏动画
+
+  ```
+  $("button").click(function(){
+    $("div").hide(1000)
+  })
+  ```
+
+  
+
+- .fadeIn()
+
+  通过淡入的方式**显示**匹配元素
+
+  ​	
+
+  ```
+  $("button").click(function () {
+   $("div").fadeIn(1000);
+  });
+  
+  ```
+
+- .fadeOut()
+
+  通过淡出的方式**隐藏**匹配元素
+
+  ```
+  $("button").click(function () {
+   $("div").fadeOut(1000);
+  });
+  
+  ```
+
+#### **(二)**.slideDown() .slideUp() .animate()
+
+- .slideDown()
+
+  用滑动动画显示一个元素
+
+  ```
+  $("button").click(function () {
+   $("div").slideDown(1000);
+  });
+  
+  //滑动从上到下
+  ```
+
+- .slideUp() 
+
+  用滑动动画隐藏一个元素
+
+  ```
+  $("button").click(function () {
+   $("div").slideUp(1000);
+  });
+  ```
+
+- .animate()
+
+  执行自定义动画
+
+  ```
+  $("button").click(function () {
+    $("div").animate({
+      width: "200px",
+      opacity: 0.5
+     }, 1500);
+  });
+  //第二个参数是动画执行的时长
+  ```
